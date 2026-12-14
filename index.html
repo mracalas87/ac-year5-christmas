@@ -37,7 +37,16 @@ h2{font-size:1.6rem;margin:36px 0 18px}
 .sheet{background:#fff;border:6px solid #b3202a;border-radius:18px;padding:10px;max-width:660px;margin:0 auto}
 .sheet img{display:block;width:100%;height:auto;border-radius:8px}
 button.btn{border:0;cursor:pointer;font-family:inherit}
-@media print{body{background:#fff}#snow,.logo,.view:not(#v-code),#v-code h2,#v-code p,#v-code .back,#v-code .btn{display:none!important}main{padding:0;max-width:none}.sheet{border:0;padding:0;max-width:100%}@page{margin:10mm}}
+@media print{body{background:#fff}#snow,.logo,.view:not(#v-code),#v-code h2,#v-code p,#v-code .back,#v-code .btn,.penbar{display:none!important}main{padding:0;max-width:none}.sheet{border:0;padding:0;max-width:100%}@page{margin:10mm}}
+.penbar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;background:#0f3d2e;padding:10px 0;margin-bottom:6px}
+.pb{font:inherit;font-size:1.05rem;font-weight:bold;min-height:48px;padding:8px 14px;border-radius:12px;border:3px solid #fff;background:#fff;color:#0f3d2e;cursor:pointer}
+.pb[aria-pressed="true"]{background:#ffd76a;border-color:#ffd76a}
+.dots{display:inline-flex;gap:6px}
+.dot{width:40px;height:40px;border-radius:50%;border:4px solid #fff;background:var(--c);cursor:pointer;padding:0}
+.dot[aria-pressed="true"]{border-color:#ffd76a;transform:scale(1.18)}
+.paper{position:relative}
+#ink{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:none;cursor:crosshair;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#ink.move{touch-action:auto;cursor:grab}
 @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#snow{display:none}}
 </style>
@@ -103,9 +112,22 @@ button.btn{border:0;cursor:pointer;font-family:inherit}
   <div class="view" id="v-code" hidden>
   <a class="back" href="#home">← Back</a>
   <h2>🔐 Activity 3: Christmas Code Breaker</h2>
-  <p style="margin-bottom:18px">Help Santa! Use the key to work out each Christmas word. Write the letters on the lines.</p>
-  <section class="sheet"><img src="codebreaker.jpg" alt="Christmas code breaker worksheet: a key matching letters A to Z with Christmas pictures, and ten words written in pictures to decode"></section>
-  <button type="button" class="btn" onclick="window.print()">🖨️ Print the sheet</button>
+  <p style="margin-bottom:14px">Help Santa! Use the key to work out each Christmas word. Write the letters on the lines with your digital pen or finger.</p>
+  <div class="penbar" role="toolbar" aria-label="Writing tools">
+    <button type="button" class="pb" data-tool="pen" aria-pressed="true">✏️ Pen</button>
+    <span class="dots">
+      <button type="button" class="dot" data-colour="#111111" style="--c:#111111" aria-label="Black pen" aria-pressed="true"></button>
+      <button type="button" class="dot" data-colour="#c8102e" style="--c:#c8102e" aria-label="Red pen" aria-pressed="false"></button>
+      <button type="button" class="dot" data-colour="#1f5fd0" style="--c:#1f5fd0" aria-label="Blue pen" aria-pressed="false"></button>
+      <button type="button" class="dot" data-colour="#14803a" style="--c:#14803a" aria-label="Green pen" aria-pressed="false"></button>
+    </span>
+    <button type="button" class="pb" data-tool="rubber" aria-pressed="false">🧽 Rubber</button>
+    <button type="button" class="pb" data-tool="move" aria-pressed="false">✋ Scroll</button>
+    <button type="button" class="pb" id="penUndo">↩ Undo</button>
+    <button type="button" class="pb" id="penClear">🗑️ Clear</button>
+    <button type="button" class="pb" id="penPrint">🖨️ Print</button>
+  </div>
+  <section class="sheet"><div class="paper"><img id="sheetImg" src="codebreaker.jpg" alt="Christmas code breaker worksheet: a key matching letters A to Z with Christmas pictures, and ten words written in pictures to decode"><canvas id="ink" width="1200" height="1697" aria-label="Write your answers here"></canvas></div></section>
   </div>
   <div class="view" id="v-holidays" hidden>
   <a class="back" href="#home">← Back</a>
@@ -138,6 +160,54 @@ function show(){
 }
 addEventListener('hashchange',show);
 show();
+</script>
+<script>
+/* digital pen for the code breaker: strokes are kept on this device only */
+(function(){
+  const cv=document.getElementById('ink'),g=cv.getContext('2d'),img=document.getElementById('sheetImg'),KEY='xmas-code-ink-v1';
+  let strokes=[],cur=null,tool='pen',colour='#111111',seenPen=false,armed=null;
+  try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(v))strokes=v}catch(e){}
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(strokes))}catch(e){}};
+  function style(k){g.lineCap='round';g.lineJoin='round';g.globalCompositeOperation=k.e?'destination-out':'source-over';g.strokeStyle=g.fillStyle=k.e?'#000':k.c;g.lineWidth=k.w}
+  function seg(k,i){style(k);const p=k.p[i],q=k.p[i-1]||p;
+    if(i===0){g.beginPath();g.arc(p[0],p[1],k.w/2,0,7);g.fill();return}
+    g.beginPath();g.moveTo(q[0],q[1]);g.lineTo(p[0],p[1]);g.stroke()}
+  function redraw(){g.clearRect(0,0,cv.width,cv.height);strokes.forEach(k=>k.p.forEach((_,i)=>seg(k,i)));g.globalCompositeOperation='source-over'}
+  function size(){if(img.naturalWidth){cv.width=img.naturalWidth;cv.height=img.naturalHeight}redraw()}
+  img.complete&&img.naturalWidth?size():img.addEventListener('load',size);
+  const at=e=>{const r=cv.getBoundingClientRect();return [Math.round((e.clientX-r.left)*cv.width/r.width),Math.round((e.clientY-r.top)*cv.height/r.height)]};
+  cv.addEventListener('pointerdown',e=>{
+    if(tool==='move'||cur)return;
+    if(e.pointerType==='pen')seenPen=true;else if(e.pointerType==='touch'&&seenPen)return;   /* ignore a resting hand once a pen is used */
+    e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(x){}
+    cur={id:e.pointerId,c:colour,e:tool==='rubber',w:tool==='rubber'?48:6,p:[at(e)]};
+    strokes.push(cur);seg(cur,0);
+  });
+  cv.addEventListener('pointermove',e=>{
+    if(!cur||e.pointerId!==cur.id)return;e.preventDefault();
+    const list=(e.getCoalescedEvents&&e.getCoalescedEvents())||[];
+    (list.length?list:[e]).forEach(ev=>{cur.p.push(at(ev));seg(cur,cur.p.length-1)});
+  });
+  const end=e=>{if(!cur||e.pointerId!==cur.id)return;delete cur.id;cur=null;g.globalCompositeOperation='source-over';save()};
+  ['pointerup','pointercancel','lostpointercapture'].forEach(n=>cv.addEventListener(n,end));
+  document.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',()=>{
+    tool=b.dataset.tool;cv.classList.toggle('move',tool==='move');
+    document.querySelectorAll('[data-tool]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+  }));
+  document.querySelectorAll('.dot').forEach(d=>d.addEventListener('click',()=>{
+    colour=d.dataset.colour;document.querySelectorAll('.dot').forEach(x=>x.setAttribute('aria-pressed',x===d?'true':'false'));
+    document.querySelector('[data-tool="pen"]').click();
+  }));
+  document.getElementById('penUndo').addEventListener('click',()=>{strokes.pop();redraw();save()});
+  const clr=document.getElementById('penClear'),idle=()=>{armed=null;clr.textContent='🗑️ Clear'};
+  clr.addEventListener('click',()=>{
+    if(armed){clearTimeout(armed);idle();strokes=[];redraw();save();return}
+    clr.textContent='Tap again to clear';armed=setTimeout(idle,3500);
+  });
+  document.getElementById('penPrint').addEventListener('click',()=>window.print());
+  const snow=()=>{document.getElementById('snow').style.display=location.hash==='#code'?'none':''};
+  addEventListener('hashchange',snow);snow();
+})();
 </script>
 </body>
 </html>
