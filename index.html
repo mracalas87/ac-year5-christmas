@@ -25,7 +25,7 @@ h2{font-size:1.6rem;margin:36px 0 18px}
 .wish div{flex:1 1 240px}
 .wish li{margin-bottom:8px;line-height:1.4}
 .tiles{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;margin:30px 0}
-.tile{flex:1 1 210px;max-width:320px;background:#fff;color:#0f3d2e;border:6px solid #b3202a;border-radius:18px;padding:16px;text-decoration:none;font-size:1.4rem;font-weight:bold;transition:transform .15s}
+.tile{flex:1 1 280px;max-width:320px;background:#fff;color:#0f3d2e;border:6px solid #b3202a;border-radius:18px;padding:16px;text-decoration:none;font-size:1.4rem;font-weight:bold;transition:transform .15s}
 .tile:hover,.tile:focus-visible{transform:translateY(-4px);border-color:#ffd76a}
 .tile img{width:100%;height:230px;object-fit:cover;border-radius:10px;display:block;margin-bottom:12px}
 #t1{object-position:top}
@@ -54,6 +54,7 @@ button.btn{border:0;cursor:pointer;font-family:inherit}
     <a class="tile" href="#wish"><img id="t1" alt=""><span>🎁 Christmas Wish</span></a>
     <a class="tile" href="#snowflakes"><img id="t2" alt=""><span>❄️ Snowflakes</span></a>
     <a class="tile" href="#code"><img id="t3" alt="" src="codebreaker.jpg"><span>🔐 Code Breaker</span></a>
+    <a class="tile" href="#holidays"><img alt="" src="holidays.svg"><span>🌍 Holidays Around the World</span></a>
   </nav>
   <p style="margin-top:36px">See you in the new year! ⭐</p>
   </div>
@@ -106,6 +107,16 @@ button.btn{border:0;cursor:pointer;font-family:inherit}
   <section class="sheet"><img src="codebreaker.jpg" alt="Christmas code breaker worksheet: a key matching letters A to Z with Christmas pictures, and ten words written in pictures to decode"></section>
   <button type="button" class="btn" onclick="window.print()">🖨️ Print the sheet</button>
   </div>
+  <div class="view" id="v-holidays" hidden>
+  <a class="back" href="#home">← Back</a>
+  <h2>🌍 Activity 4: Holidays Across the World</h2>
+  <p style="margin-bottom:18px">Walk and sail around the world map. Find out how people in different countries celebrate their holidays.</p>
+  <section class="card" style="max-width:420px;margin:0 auto">
+    <img class="pic" src="holidays.svg" alt="">
+    <a class="btn" href="https://ac-holidays-across-the-world.vercel.app/" target="_blank" rel="noopener">Play the game</a>
+    <p>ac-holidays-across-the-world.vercel.app</p>
+  </section>
+  </div>
 </main>
 <script>
 const s=document.getElementById('snow');
@@ -121,7 +132,7 @@ for(let i=0;i<35;i++){
 document.getElementById('t1').src=document.querySelector('.wish img').src;
 document.getElementById('t2').src=document.querySelector('#v-snowflakes .pic').src;
 function show(){
-  const n=location.hash.slice(1), v=['wish','snowflakes','code'].includes(n)?n:'home';
+  const n=location.hash.slice(1), v=['wish','snowflakes','code','holidays'].includes(n)?n:'home';
   document.querySelectorAll('.view').forEach(d=>d.hidden=d.id!=='v-'+v);
   scrollTo(0,0);
 }
