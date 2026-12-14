@@ -1,0 +1,64 @@
+/* Festive layer: night sky, fairy lights, snow drifts, bright tiles */
+body{background:radial-gradient(ellipse at 50% -10%,#2b5c9e 0,#14305c 38%,#0f3d2e 78%,#0a2b20 100%);background-attachment:fixed;padding-bottom:110px;position:relative;font-family:'Fredoka',Georgia,serif}
+h1,h2{font-family:'Mountains of Christmas','Fredoka',Georgia,serif}
+
+/* fairy lights */
+.lights{position:relative;display:flex;justify-content:space-around;height:46px;overflow:hidden;z-index:2;pointer-events:none}
+.lights::before{content:"";position:absolute;left:-2%;right:-2%;top:-14px;height:26px;border-bottom:3px solid #123;border-radius:0 0 50% 50%/0 0 100% 100%}
+.lights i{display:block;width:13px;height:19px;margin-top:11px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:var(--c);box-shadow:0 0 12px 4px var(--c);position:relative;animation:twinkle 1.4s ease-in-out infinite;animation-delay:var(--d)}
+.lights i::before{content:"";position:absolute;left:3px;top:-5px;width:7px;height:6px;background:#2d3b45;border-radius:2px}
+.lights i:nth-child(even){margin-top:17px}
+@keyframes twinkle{0%,100%{opacity:1;filter:brightness(1.15)}50%{opacity:.45;filter:brightness(.8)}}
+
+/* stars, snow drifts and Santa's sleigh */
+.stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+.stars i{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px #fff6c4;animation:twinkle 2.6s ease-in-out infinite;animation-delay:var(--d)}
+.drift{position:absolute;left:0;right:0;bottom:0;height:110px;pointer-events:none;z-index:0}
+.drift svg{display:block;width:100%;height:100%}
+.sleigh{position:fixed;left:-220px;top:12%;font-size:2.4rem;white-space:nowrap;pointer-events:none;z-index:3;animation:fly 22s linear infinite;filter:drop-shadow(0 0 10px #fff6c4)}
+@keyframes fly{0%{transform:translate(0,0) scaleX(1)}55%{transform:translate(calc(100vw + 440px),-40px)}100%{transform:translate(calc(100vw + 440px),-40px)}}
+
+/* titles */
+h1{font-size:clamp(2.6rem,8.5vw,4.6rem);font-weight:700;background:linear-gradient(180deg,#fff7c2 10%,#ffd23f 50%,#ff9f1c 90%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #7a0f16) drop-shadow(0 0 18px rgba(255,210,63,.55));line-height:1.1}
+h2{display:inline-block;font-size:clamp(1.7rem,4.6vw,2.4rem);background:linear-gradient(#e5303f,#a81421);color:#fff;padding:8px 28px;border-radius:999px;border:4px solid #ffd76a;box-shadow:0 6px 0 rgba(0,0,0,.3),0 0 22px rgba(255,215,106,.45)}
+.hero{font-size:3.6rem;line-height:1.1;display:flex;justify-content:center;gap:14px}
+.hero span{display:inline-block;animation:bob 2.2s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes bob{50%{transform:translateY(-12px) rotate(8deg)}}
+
+/* header */
+.top .logo,.qrtop{box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.qrtop{border-color:#ffd76a;animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 26px 6px rgba(255,215,106,.75)}}
+
+/* home tiles */
+.tiles{counter-reset:act;gap:26px}
+.tile{position:relative;counter-increment:act;border:8px solid #d62839;border-radius:26px;background:linear-gradient(#fff,#fff3e0);box-shadow:0 10px 0 rgba(0,0,0,.28),0 18px 34px rgba(0,0,0,.35);animation:popin .6s cubic-bezier(.2,1.5,.4,1) backwards}
+.tile:nth-child(2){border-color:#1f8a47;animation-delay:.1s}
+.tile:nth-child(3){border-color:#ffb703;animation-delay:.2s}
+.tile:nth-child(4){border-color:#2d6cdf;animation-delay:.3s}
+.tile:nth-child(5){border-color:#9b3fc4;animation-delay:.4s}
+.tile::before{content:counter(act);position:absolute;top:-22px;left:-18px;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#ff8a93,#c8102e 65%);color:#fff;font-size:1.7rem;border:4px solid #ffd76a;box-shadow:0 4px 8px rgba(0,0,0,.4);z-index:1}
+.tile::after{content:"🎀";position:absolute;top:-26px;right:-12px;font-size:2.6rem;transform:rotate(18deg);filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+.tile:hover,.tile:focus-visible{transform:translateY(-10px) rotate(-1.5deg) scale(1.03);border-color:#ffd76a;box-shadow:0 18px 0 rgba(0,0,0,.22),0 0 36px rgba(255,215,106,.7)}
+.tile:active{transform:translateY(2px) scale(.98)}
+.tile img{border:3px dashed #e8c37a;background:#fff}
+.tile span{display:block;padding:4px 0 2px}
+@keyframes popin{from{opacity:0;transform:translateY(40px) scale(.8)}}
+
+/* cards and buttons */
+.card{border-width:8px;border-style:solid;border-color:#d62839;box-shadow:0 10px 0 rgba(0,0,0,.25),0 16px 30px rgba(0,0,0,.3);background:linear-gradient(#fff,#fff6ea)}
+.sheet,.pxref{box-shadow:0 0 30px rgba(255,215,106,.55)}
+.btn{border-radius:999px;background:linear-gradient(#ff5a67,#c8102e);border:3px solid #ffd76a;box-shadow:0 6px 0 #7a0f16;font-weight:bold;transition:transform .12s}
+.btn:hover{transform:translateY(-3px) scale(1.04)}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #7a0f16}
+.back{border-radius:999px;background:rgba(255,255,255,.12);border-color:#ffd76a;font-weight:bold}
+.pb,.pxp{border-radius:999px;box-shadow:0 4px 0 rgba(0,0,0,.3);transition:transform .12s}
+.pb:hover,.pxp:hover{transform:translateY(-2px)}
+.pb[aria-pressed="true"],.pxp[aria-pressed="true"]{box-shadow:0 0 18px 3px rgba(255,215,106,.8)}
+.penbar{background:rgba(10,43,32,.95);border-radius:18px;border:2px solid #ffd76a}
+.view{position:relative;z-index:1}
+main{z-index:1}
+
+@media (prefers-reduced-motion:reduce){.lights i,.stars i,.sleigh,.hero span,.qrtop,.tile{animation:none}.sleigh{display:none}}
+@media (max-width:620px){.sleigh{display:none}.tile::after{display:none}}
+@media print{body{background:#fff;padding:0}.lights,.stars,.drift,.sleigh{display:none!important}.sheet,.pxref{box-shadow:none}}
