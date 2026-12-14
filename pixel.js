@@ -1,37 +1,167 @@
-/* Activity 5: pixel art. Five 20 x 20 Christmas pictures to recreate on a grid. */
+/* Activity 5: pixel art. Five 30 x 30 Christmas pictures to recreate on a grid. */
 (function () {
-  var COL = { L: '#bfe3f7', W: '#ffffff', R: '#d62839', G: '#1f7a3a', Y: '#ffd23f', B: '#7a4a22', N: '#b97a3f', P: '#f4c9a0', C: '#f48fb1', K: '#222222', O: '#f28c28', b: '#2d6cdf' };
-  var NAME = { L: 'Sky', W: 'White', R: 'Red', G: 'Green', Y: 'Yellow', B: 'Brown', N: 'Light brown', P: 'Peach', C: 'Pink', K: 'Black', O: 'Orange', b: 'Blue' };
+  var COL = { L: '#bfe3f7', W: '#ffffff', R: '#d62839', G: '#1f7a3a', Y: '#ffd23f', B: '#7a4a22', N: '#b97a3f', P: '#f4c9a0', C: '#f48fb1', K: '#222222', O: '#f28c28', b: '#2d6cdf', r: '#9e1b2b', g: '#5bbf5a', S: '#c3ced9' };
+  var NAME = { L: 'Sky', W: 'White', R: 'Red', G: 'Green', Y: 'Yellow', B: 'Brown', N: 'Light brown', P: 'Peach', C: 'Pink', K: 'Black', O: 'Orange', b: 'Blue', r: 'Dark red', g: 'Light green', S: 'Grey' };
   var ART = [
     { id: 'tree', title: 'Christmas tree', ico: '🎄', rows: [
-      'LLLLLLLLLYYLLLLLLLLL', 'LLLLLLLLYYYYLLLLLLLL', 'LLLLLLLLLYYLLLLLLLLL', 'LLLLLLLLLGGLLLLLLLLL', 'LLLLLLLLGRGGLLLLLLLL',
-      'LLLLLLLGGGGYGLLLLLLL', 'LLLLLLGGbGGGGGLLLLLL', 'LLLLLLLLGGGGLLLLLLLL', 'LLLLLLGGGGGRGGLLLLLL', 'LLLLLGYGGGGGGGGLLLLL',
-      'LLLLGGGGGbGGGYGGLLLL', 'LLLLLLGGGGGGGGLLLLLL', 'LLLLGGRGGGGYGGGGLLLL', 'LLLGGGGGGbGGGGRGGLLL', 'LLGGYGGGGGGGGbGGGGLL',
-      'LGGGGGGRGGGGGGGGYGGL', 'LLLLLLLLLBBLLLLLLLLL', 'LLLLLLLLLBBLLLLLLLLL', 'LLLLLLRRRRRRRRLLLLLL', 'WWWWWWWWWWWWWWWWWWWW'] },
+      'LLLLLLLLLLLLLLLLLLLLLLLLLLLLLL',
+      'LLLLLLLLLLLLLLYYLLLLLLLLLLLLLL',
+      'LLLLLLLLLLLLYYYYYYLLLLLLLLLLLL',
+      'LLLLLLLLLLLLYYYYYYLLLLLLLLLLLL',
+      'LLLLLLLLLLLLLYYYYLLLLLLLLLLLLL',
+      'LLLLLLLLLLLLLYYYYLLLLLLLLLLLLL',
+      'LLLLLLLLLLLLYggGGYLLLLLLLLLLLL',
+      'LLLLLLLLLLLLGgGGGGLLLLLLLLLLLL',
+      'LLLLLLLLLLLGgRRGGGLLLLLLLLLLLL',
+      'LLLLLLLLLLLggRRGGbbLLLLLLLLLLL',
+      'LLLLLLLLLLGYYYYGGbbGLLLLLLLLLL',
+      'LLLLLLLLLGgGGGGYYYYGGLLLLLLLLL',
+      'LLLLLLLLGGbbGGGGGGGYGGLLLLLLLL',
+      'LLLLLLLLLLbbGYYGGGGGLLLLLLLLLL',
+      'LLLLLLLLLGggGYYGGGGRRLLLLLLLLL',
+      'LLLLLLLLGWWWWWGGGGGRRGLLLLLLLL',
+      'LLLLLLLGggGGGWWWWWGGGGGLLLLLLL',
+      'LLLLLLGgRRGGGGGGGGWWWWYYLLLLLL',
+      'LLLLLGGgRRGGGGGbbGGGGGYYGLLLLL',
+      'LLLLLLLGGGGGGGGbbGGGGGLLLLLLLL',
+      'LLLLLLGGggGGRRGGGGGGGGGLLLLLLL',
+      'LLLLLGYYYYYYRRGGGGGbbGGGLLLLLL',
+      'LLLLGggGGGGGYYYYYYGbbGGRRLLLLL',
+      'LLLGggbbGGGGGGGYYGYYYYYRRGLLLL',
+      'LLGGgGbbGGGGGGGYYGGGGGGGYGGLLL',
+      'LLLLYLYLLLLLLBBBBLLLLLLWLWLLLL',
+      'LLbbbYbbbLLLLBBBBLLLLRRRWRRRLL',
+      'LLbbbYbbbLLYYYYYYYYLLRRRWRRRLL',
+      'WWbbbYbbbWWRRRRRRRRWWRRRWRRRWW',
+      'WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW'] },
     { id: 'snowman', title: 'Snowman', ico: '⛄', rows: [
-      'LLLLLLLLLLLLLLLLLLLL', 'LLLLLLLKKKKKKLLLLLLL', 'LLLLLLLKKKKKKLLLLLLL', 'LLLLLLLRRRRRRLLLLLLL', 'LLLLLKKKKKKKKKKLLLLL',
-      'LLLLLLLWWWWWWLLLLLLL', 'LLLLLLWWKWWKWWLLLLLL', 'LLLLLLWWWWOOOOLLLLLL', 'LLLLLLWKWWWWKWLLLLLL', 'LLLLLLLWKKKKWLLLLLLL',
-      'LLLLLLRRRRRRRRLLLLLL', 'LLBLLWWWWWRRWWLLLBLL', 'LLLBWWWWKWRRWWWWBLLL', 'LLLLBWWWWWRRWWWBLLLL', 'LLLLLWWWKWWWWWWLLLLL',
-      'LLLLWWWWWWWWWWWWLLLL', 'LLLLWWWWKWWWWWWWLLLL', 'LLLLWWWWWWWWWWWWLLLL', 'LLLLLWWWWWWWWWWLLLLL', 'WWWWWWWWWWWWWWWWWWWW'] },
+      'LLLLLLLLLLLKKKKKKKKKLLLLLLLLLL',
+      'LLLLLLLLLLLKKKKKKKGKLLWLLLLLLL',
+      'LLLLLLLWLLLKKKKKKGGGLLLLLLLLLL',
+      'LLWLLLLLLLLRRRRRRRYYLLLLLLLLLL',
+      'LLLLLLLLKKKKKKKKKKKKKKKLLLWLLL',
+      'LLLLLLLLLLLWWWWWWSSLLLLLLLLLLL',
+      'LLLLLLLLLLWWWKWWWWKSLLLLLLLLLL',
+      'LLLLLLLLLLWWKKWWWKKSLLLLLLLLLL',
+      'LLLLBWLLLLWWWWOOOWSSLLLLWLBLLL',
+      'LLLLBLLLLLWWWWOOOOOOOLLLLLBLLL',
+      'LLLBBLLLLLLWKWWWWSKLLLLLLLBBLL',
+      'LLBBBBLLLLWWSKKKKKSSLLLLBBBBLL',
+      'LLBLLLBBLWRRGRRGRRGRRLLBBLLLBL',
+      'LLLLLLLBBWRRRRRRRRRRRBBLLLLLLL',
+      'LLLLLLLLLBWWWWWWWRRRRBLLLLLLLL',
+      'LLLLLLLLLWWWWWWWWRRRRLLLLLLLLL',
+      'LLLLLLLLLWWWWKKWWGGGGLLLLLLLLL',
+      'LLLLLLLLLWWWWKKWWRRRRLLLLLLLLL',
+      'LLLWLLLLWWWSWWWWSRRRRSLLLLLWLL',
+      'LLLLLLLWWWWWWKKSWGGGGSSLLLLLLL',
+      'LLLLLLLWWWWWWKKWWRRRRSSLLLLLLL',
+      'LLLLLLLWWWWWWWWWWRWRWSSLLLLLLL',
+      'LLLLLLSWWWWWWWWWWWWWWSSSLLLLLL',
+      'LLLLLLLWWWWWWWKKWWWWWSSLLLLLLL',
+      'LWLLLLLWWWWWWWKKWWWWWSSLLLLLWL',
+      'LLLLLLLSWWWWWWWWWWWWSSSLLLLLLL',
+      'LLLLLLLLSWWWWWWWWWWSSSLLLLLLLL',
+      'WWWWWWWWWWSWWWWWWSSSWWWWWWWWWW',
+      'WWWWWWWWWWWWSSSSSSWWWWWWWWWWWW',
+      'SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS'] },
     { id: 'santa', title: 'Santa', ico: '🎅', rows: [
-      'LLLLLLLLLLLLLLWWLLLL', 'LLLLLLLLLRRRRRWWLLLL', 'LLLLLLLRRRRRRRRLLLLL', 'LLLLLLRRRRRRRRRRLLLL', 'LLLLLRRRRRRRRRRRRLLL',
-      'LLLLWWWWWWWWWWWWLLLL', 'LLLLWWWWWWWWWWWWLLLL', 'LLLLWPPPPPPPPPPWLLLL', 'LLLWWPPKPPPPKPPWWLLL', 'LLLWWPPKPPPPKPPWWLLL',
-      'LLLWWPCPPRRPPCPWWLLL', 'LLLWWWPPPRRPPPWWWLLL', 'LLLWWWWWWWWWWWWWWLLL', 'LLLWWWWWRRRRWWWWWLLL', 'LLLWWWWWWWWWWWWWWLLL',
-      'LLLLWWWWWWWWWWWWLLLL', 'LLLLLWWWWWWWWWWLLLLL', 'LLLLLLWWWWWWWWLLLLLL', 'LLLRRRRLWWWWLRRRRLLL', 'RRRRRRRRRRRRRRRRRRRR'] },
-    { id: 'gift', title: 'Present', ico: '🎁', rows: [
-      'LLLLLLLLLLLLLLLLLLLL', 'LLLLYYLLLLLLLLYYLLLL', 'LLLYLLYLLLLLLYLLYLLL', 'LLLYLLLYLLLLYLLLYLLL', 'LLLLYYLLYYYYLLYYLLLL',
-      'LLLLLLYYYYYYYYLLLLLL', 'LLRRRRRRRYYRRRRRRRLL', 'LLRRRRRRRYYRRRRRRRLL', 'LLRRRRRRRYYRRRRRRRLL', 'LLYYYYYYYYYYYYYYYYLL',
-      'LLLGGGGGGYYGGGGGGLLL', 'LLLGWGGGGYYGGGGWGLLL', 'LLLGGGGGGYYGGGGGGLLL', 'LLLGGGWGGYYGGWGGGLLL', 'LLLGGGGGGYYGGGGGGLLL',
-      'LLLGWGGGGYYGGGGWGLLL', 'LLLGGGGGGYYGGGGGGLLL', 'LLLGGGGGGYYGGGGGGLLL', 'LLLLLLLLLLLLLLLLLLLL', 'WWWWWWWWWWWWWWWWWWWW'] },
+      'LLLLLLLLLLLLLLLLLLLLLLLLLLLLLL',
+      'LLLLLLLLLLLLLLLLLLLLLLLLLLLLLL',
+      'LLWLLLLLLLLLRRRRRRRRLLLLLLLLLL',
+      'LLLLLLLLLLRRrrRRRRRRRRLLLLLLWL',
+      'LLLLLLLLLRrrRRRRRRRRrrRRLLLLLL',
+      'LLLLLLLLRrrRRRRRRRRRRRrrRLLLLL',
+      'LLLLLLLRRrRRRRRRRRRRRRRrrRLLLL',
+      'LLLLLLLRRRRRRRRRRRRRRRRRRrSLLL',
+      'LLLLLLWWWWWWWWWWWWWWWWWWWWWWSL',
+      'LLLLLLWWWWSWWWWWSWWWWWSWWWWWSL',
+      'LLLLLLWSWWWWWSWWWWWSWWWWWWWWSS',
+      'LLLLLWWWPPWWWWPPWWWWPPWWWWWWSL',
+      'LLLLLWWWPPPWKPPPPWKPPPWWWSSSSL',
+      'LLLLLWWWPPPKKPPPPKKPPPWWWLSLLL',
+      'LLLLWWWWPPPKKWCCWKKPPPWWWLLLLL',
+      'LLLLLWWWCCCWWCWCCWWCCCWWWLLWLL',
+      'LLLLLWWWCCCWWCCCCWWCCCWWWLLLLL',
+      'LLLLLLWWWWWWWWWWWWWWWWWWLLLLLL',
+      'LLLLLLWSWWWWWWWWWWWWWWSWLLLLLL',
+      'LLLLLSWWSWWWWWSSWWWWWSWWSLLLLL',
+      'LLWLLSWWWWSSSrRRrSSSWWWWSLLLLL',
+      'LLLLLSWWSWWWWWWWWWWWWWSWSLLLLL',
+      'LLLLLSWWWWWSWWWWWWWSWWWWSLLLLL',
+      'LLLLRRSWWWWWWWWWWWWWWWWSRRLLLL',
+      'LLLLrrSSWSWWWWWWWWWWWSSSrrLLLL',
+      'LLLRrrRSSWWWWWWSWWWWWSSRrrRLLL',
+      'LLLrrRRRRSSSSWWWWWSSSRRRRrrLLL',
+      'LLrrrRRRRRRSYYYYYYSRRRRRRrrrLL',
+      'LLrKKKKKKKKKYYKKYYKKKKKKKKKrLL',
+      'LRrKKKKKKKKKYYYYYYKKKKKKKKKrrL'] },
+    { id: 'gift', title: 'Presents', ico: '🎁', rows: [
+      'LLLLLLLLLLLLLLLLLLLLLLLLLLLLLL',
+      'LLLLLLLLYYYYYLLLLYYYYYLLLLLLLL',
+      'LLLLLLYYYYYYYYYYYYYYYYYYLLLYLL',
+      'LLLYLLYYLLLLLYYYYLLLLLYYLLLLLL',
+      'LLYYYLYYYLLLYOOOOYLLLYYYLLLLLL',
+      'LLLYLLLYYYYYYOOOOYYYYYYLLLLLLL',
+      'LLLLLLLLLYYYYYYOYYYYYLLLLLLLLL',
+      'LLLLLLLGGGYYGWWWSGGYYGGLLLLLLL',
+      'LLLLLLLGGGGGGWWWSGGGGGGLLYLLLL',
+      'LLLLLLLggggggWWWSggggggLYYYLLL',
+      'LLLLLLLLGGGggWWWSGGgGGLLLYLLLL',
+      'LLLLLLLLGGgggWWWSGGGGgLLLLLLLL',
+      'LLYLLLLLWWWWWWWWWWWWWWLLLLLLLL',
+      'LLLLLLLLGgGgGWWWSGGgggLLLLLLLL',
+      'LLLLLLLLgGgGGWWWSGGgggLLLLLLLL',
+      'LLLLLLLLgGgGGWWWSGGgggLLLLLLLL',
+      'LLLRRRRRRRRRRYYYORRRRRRRRRRLLL',
+      'LLLRRRRRRRRRRYYYORRRRRRRRRRLLL',
+      'LLLrrrrrrrrrrYYYOrrrrrrrrrrLLL',
+      'LLLLRRRRRRRRRYYYORRRRrrrrrLLLL',
+      'LLLLRRWWRRWWRYYYORRWWrrrrrLLLL',
+      'LLLLRRRRRRRRRYYYORRRRrrrrrLLLL',
+      'LLLLYYYYYYYYYYYYYYYYYYYYYYLLLL',
+      'LLLLYYYYYYYYYYYYYYYYYYYYYYLLLL',
+      'LLLLRRRRRWWRRYYYORRRRrrrrrLLLL',
+      'LLLLRRRRRRRRRYYYORRRRrrrrrLLLL',
+      'LLLLRRWWRRRRRYYYORRWWrrrrrLLLL',
+      'LLLLRRRRRRRRRYYYORRRRrrWWrLLLL',
+      'WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW',
+      'WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW'] },
     { id: 'deer', title: 'Reindeer', ico: '🦌', rows: [
-      'LLLBLLLBLLLLBLLLBLLL', 'LLLBLLBLLLLLLBLLBLLL', 'LLLLBBBLLLLLLBBBLLLL', 'LLLLLBBLLLLLLBBLLLLL', 'LLLLLLBLLLLLLBLLLLLL',
-      'LLBBLLNNNNNNNNLLBBLL', 'LLBNNLNNNNNNNNLNNBLL', 'LLLNNNNNNNNNNNNNNLLL', 'LLLLLNNKNNNNKNNLLLLL', 'LLLLLNNKNNNNKNNLLLLL',
-      'LLLLLNNNNNNNNNNLLLLL', 'LLLLLLNNNNNNNNLLLLLL', 'LLLLLLPPPPPPPPLLLLLL', 'LLLLLPPPPRRPPPPLLLLL', 'LLLLLPPPRRRRPPPLLLLL',
-      'LLLLLPPPPRRPPPPLLLLL', 'LLLLLLPPKPPKPPLLLLLL', 'LLLLLLLPPKKPPLLLLLLL', 'LLGGGGGGGGGGGGGGGGLL', 'LLGRGGYGGRGGYGGRGGLL'] }
+      'LLLLLLLLLLLLLLLLLLLLLLLLLLLLLL',
+      'LLBLLLLLBBBBLLLWLLBBLBBLLLBBLL',
+      'LLBLLLLLBBLLLLLLLLLBBBBLLLBLLL',
+      'LLBLLLLLBBLLLLLLLLLLLBBLLLBLLL',
+      'LLLBBBBBBBLLLLLLLLLLLBBBBBBLLL',
+      'LLLLLLLLBBLLLLLLLLLLLBBLLLLLLL',
+      'LLLLLLLLBBLLLLLLLLLLBBBLLLLLLL',
+      'LLLBBLLLBBBLLLLLLLLBBBLLBBBLLL',
+      'LLLLLBBBBBBLBBBBBBLBBBBBBLLLLL',
+      'LLLLLLLLLLBBNBBBBNBBLLLLLLLLLL',
+      'LLLLNNNNLBNNNNNBNNNNBLNNNNLLLL',
+      'LLNNNNNNBNBBBNNNNBBBNBNNNNNNLL',
+      'LLNNPPPPBNNNNNNNNNNNNBPPPPNNLL',
+      'LLNNNNNBNNWWKNNNNWWKNNBNNNNNLL',
+      'LLLLNNNBNNKKKNNNNKKKNNBNNNLLLL',
+      'LLLLLLLBNNKKKNNNNKKKNNBLLLLLLL',
+      'LLLLLLLBNNKKKNNNNKKKNNBLLLLLLL',
+      'LLLLLLLBNNNNPPPPPPNNNNBLLLLLLL',
+      'LLLLLLLBNCCPPRRRRPPCCNBLLLLLLL',
+      'LLLLLLLLBCCPRWWRRrPCCBLLLLLLLL',
+      'LLWLLLLLBPPPRWRRRrPPPBLLLLLLLL',
+      'LLLLLLLLLPPPPrRRrPPPPLLLLLLWLL',
+      'LLLLLLLLLPPPPPPPPPPPPLLLLLLLLL',
+      'LLLLLLLLLPPPKPKKPKPPPLLLLLLLLL',
+      'LLLLLLLLLLPPPKKKKPPPLLLLLLLLLL',
+      'LLLLLLLLLLLLPPPPPPLLLLLLLLLLLL',
+      'LLLLLLLGGGGGGGYYGGGGGGGLLLLLLL',
+      'LWLLLLLGRRGGRYWYYRGGRRGLLLLLWL',
+      'LLLLLLLGGGGGGYYYYGGGGGGLLLLLLL',
+      'LLLLLLLLLLLLLYOOYLLLLLLLLLLLLL'] }
   ];
-  var N = 20, $ = function (id) { return document.getElementById(id); };
+  var N = 30, $ = function (id) { return document.getElementById(id); };
   var grid = $('pxGrid'), g = grid.getContext('2d'), ref = $('pxRef'), rg = ref.getContext('2d');
-  var CELL = grid.width / N, KEY = 'xmas-pixel-v1';
+  var CELL = grid.width / N, KEY = 'xmas-pixel-v2';
   var saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
   var cur = 0, cells = [], colour = 'G', showNumbers = true, down = false, marks = [], armed = null;
 
@@ -55,7 +185,7 @@
       g.fillStyle = COL[v]; g.fillRect(x * CELL, y * CELL, CELL, CELL);
       var t = target(x, y);
       if (showNumbers && t !== 'L' && v !== t) {
-        g.fillStyle = v === 'K' || v === 'B' || v === 'G' ? '#fff' : '#33505e';
+        g.fillStyle = 'KBGr'.indexOf(v) >= 0 ? '#fff' : '#33505e';
         g.font = 'bold ' + Math.round(CELL * 0.55) + 'px Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
         g.fillText(String(list.indexOf(t) + 1), x * CELL + CELL / 2, y * CELL + CELL / 2 + 1);
       }
@@ -73,7 +203,7 @@
       b.setAttribute('aria-pressed', c === colour ? 'true' : 'false');
       b.setAttribute('aria-label', c === 'L' ? 'Rubber' : NAME[c]);
       var sw = document.createElement('i'); sw.style.background = COL[c]; sw.textContent = c === 'L' ? '🧽' : String(list.indexOf(c) + 1);
-      if (c === 'K' || c === 'B' || c === 'G' || c === 'R' || c === 'b') sw.style.color = '#fff';
+      if ('KBGRbr'.indexOf(c) >= 0) sw.style.color = '#fff';
       var t = document.createElement('span'); t.textContent = c === 'L' ? 'Rubber' : NAME[c];
       b.appendChild(sw); b.appendChild(t);
       b.onclick = function () { colour = c; palette(); };
@@ -93,11 +223,25 @@
     var r = grid.getBoundingClientRect(), x = Math.floor((e.clientX - r.left) / r.width * N), y = Math.floor((e.clientY - r.top) / r.height * N);
     return (x < 0 || y < 0 || x >= N || y >= N) ? -1 : y * N + x;
   }
-  function put(i) { if (i < 0 || cells[i] === colour) return; cells[i] = colour; marks = marks.filter(function (m) { return m !== i; }); paint(); }
-  grid.addEventListener('pointerdown', function (e) { e.preventDefault(); down = true; try { grid.setPointerCapture(e.pointerId); } catch (x) { } put(at(e)); });
+  var filling = false, last = -1;
+  function setCell(i) { cells[i] = colour; var k = marks.indexOf(i); if (k >= 0) marks.splice(k, 1); }
+  function put(i) {
+    if (i < 0) { last = -1; return; }
+    var from = last < 0 ? i : last, x0 = from % N, y0 = Math.floor(from / N), x1 = i % N, y1 = Math.floor(i / N), n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) || 1, k;
+    for (k = 0; k <= n; k++) setCell(Math.round(y0 + (y1 - y0) * k / n) * N + Math.round(x0 + (x1 - x0) * k / n));
+    last = i; paint();
+  }
+  /* paint every touching square of the same colour */
+  function fill(i) {
+    var was = cells[i]; if (i < 0 || was === colour) return; var todo = [i];
+    while (todo.length) { var c = todo.pop(); if (cells[c] !== was) continue; setCell(c); var x = c % N, y = Math.floor(c / N); if (x > 0) todo.push(c - 1); if (x < N - 1) todo.push(c + 1); if (y > 0) todo.push(c - N); if (y < N - 1) todo.push(c + N); }
+    paint();
+  }
+  grid.addEventListener('pointerdown', function (e) { e.preventDefault(); if (filling) { var c = at(e); if (c >= 0) { fill(c); save(); } return; } down = true; last = -1; try { grid.setPointerCapture(e.pointerId); } catch (x) { } put(at(e)); });
   grid.addEventListener('pointermove', function (e) { if (down) { e.preventDefault(); put(at(e)); } });
   ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (n) { grid.addEventListener(n, function () { if (down) { down = false; save(); } }); });
 
+  $('pxFill').onclick = function () { filling = !filling; this.setAttribute('aria-pressed', filling ? 'true' : 'false'); };
   $('pxNumbers').onclick = function () { showNumbers = !showNumbers; this.setAttribute('aria-pressed', showNumbers ? 'true' : 'false'); paint(); };
   $('pxCheck').onclick = function () {
     var total = 0, right = 0; marks = [];
@@ -121,6 +265,6 @@
 
   /* the home tile shows the tree */
   var t5 = document.getElementById('t5');
-  if (t5) { var c = document.createElement('canvas'); c.width = c.height = 200; var cg = c.getContext('2d'); ART[0].rows.forEach(function (row, y) { row.split('').forEach(function (v, x) { cg.fillStyle = COL[v]; cg.fillRect(x * 10, y * 10, 10, 10); }); }); t5.src = c.toDataURL(); }
+  if (t5) { var c = document.createElement('canvas'); c.width = c.height = 300; var cg = c.getContext('2d'); ART[0].rows.forEach(function (row, y) { row.split('').forEach(function (v, x) { cg.fillStyle = COL[v]; cg.fillRect(x * 10, y * 10, 10, 10); }); }); t5.src = c.toDataURL(); }
   window.__pixel = { ART: ART };
 })();
