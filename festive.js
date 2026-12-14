@@ -21,7 +21,8 @@
   trees.innerHTML = '<span>🎄</span><span>⛄</span><span>🎁</span><span>🎄</span><span>🦌</span><span>🎄</span>';
   document.body.appendChild(trees);
 
-  var sleigh = make('div', 'sleigh', '✨ 🎅🛷 🦌🦌🦌');
+  /* the emojis face left, so mirror them: Santa behind, reindeer leading to the right */
+  var sleigh = make('div', 'sleigh', '<span style="display:inline-block;transform:scaleX(-1)">🦌🦌🦌 🛷🎅 ✨</span>');
   document.body.appendChild(sleigh);
 
   /* a row of bobbing decorations instead of the single tree */
