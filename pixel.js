@@ -107,7 +107,7 @@
       else if (cells[i] !== 'L') marks.push(i);
     }
     var done = right === total && !marks.length;
-    $('pxMsg').textContent = done ? '🎉 Perfect! You made the ' + art().title.toLowerCase() + '!' : 'You have ' + right + ' of ' + total + ' squares right.' + (marks.length ? ' The red boxes need changing.' : ' Keep going!');
+    $('pxMsg').textContent = done ? '🎉 Perfect! Your ' + art().title + ' picture is finished!' : 'You have ' + right + ' of ' + total + ' squares right.' + (marks.length ? ' The red boxes need changing.' : ' Keep going!');
     paint();
   };
   var clr = $('pxClear'), idle = function () { armed = null; clr.textContent = '🗑️ Start again'; };
