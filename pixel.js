@@ -1,7 +1,7 @@
 /* Activity 5: pixel art. Five 30 x 30 Christmas pictures to recreate on a grid. */
 (function () {
-  var COL = { L: '#bfe3f7', W: '#ffffff', R: '#d62839', G: '#1f7a3a', Y: '#ffd23f', B: '#7a4a22', N: '#b97a3f', P: '#f4c9a0', C: '#f48fb1', K: '#222222', O: '#f28c28', b: '#2d6cdf', r: '#9e1b2b', g: '#5bbf5a', S: '#c3ced9' };
-  var NAME = { L: 'Sky', W: 'White', R: 'Red', G: 'Green', Y: 'Yellow', B: 'Brown', N: 'Light brown', P: 'Peach', C: 'Pink', K: 'Black', O: 'Orange', b: 'Blue', r: 'Dark red', g: 'Light green', S: 'Grey' };
+  var COL = { L: '#bfe3f7', W: '#ffffff', R: '#d62839', G: '#1f7a3a', Y: '#ffd23f', B: '#7a4a22', N: '#b97a3f', P: '#f4c9a0', C: '#f48fb1', K: '#222222', O: '#f28c28', b: '#2d6cdf', r: '#9e1b2b', g: '#5bbf5a', S: '#c3ced9', V: '#8fb339', v: '#5f8a24', E: '#f6e3a1' };
+  var NAME = { L: 'Sky', W: 'White', R: 'Red', G: 'Green', Y: 'Yellow', B: 'Brown', N: 'Light brown', P: 'Peach', C: 'Pink', K: 'Black', O: 'Orange', b: 'Blue', r: 'Dark red', g: 'Light green', S: 'Grey', V: 'Grinch green', v: 'Dark green', E: 'Pale yellow' };
   var ART = [
     { id: 'tree', title: 'Christmas tree', ico: '🎄', rows: [
       'LLLLLLLLLLLLLLLLLLLLLLLLLLLLLL',
@@ -157,7 +157,38 @@
       'LLLLLLLGGGGGGGYYGGGGGGGLLLLLLL',
       'LWLLLLLGRRGGRYWYYRGGRRGLLLLLWL',
       'LLLLLLLGGGGGGYYYYGGGGGGLLLLLLL',
-      'LLLLLLLLLLLLLYOOYLLLLLLLLLLLLL'] }
+      'LLLLLLLLLLLLLYOOYLLLLLLLLLLLLL'] },
+    { id: 'grinch', title: 'Grinch', ico: '💚', rows: [
+      'LLLLLLLLLLLLLLLLLLLLLLLLLLLLLL',
+      'LLLLLLLLLLLLLLLLLLLLLLLLLLLLLL',
+      'LLLLLLLLLLLLLRRRRRRRRLLLLLLLLL',
+      'LLLLLLLLLLLRRrrRRRRRRRLLLLLLLL',
+      'LLLLLLLLLLRrrRRRrrrrrrRRLLLLLL',
+      'LLLLLLLLLRrrRRRRRRRRRRrRRLLLLL',
+      'LLLLLLLLRRrRRRRRRRRRRRRRRRLLLL',
+      'LLLLLLLLRRRRWWWWWLLLLRRrRRLLLL',
+      'LLLLLLWWWWWWWWWWWWWWWWWRrRRLLL',
+      'LLLLSWWWWWWWWWWWWWWWWWWWSrRLLL',
+      'LLLLSWWWWWWWWWWWWWWWWWWWSRWLLL',
+      'LLLLLLSSSWWWWWWWWWWWSSSLWWWWSL',
+      'LLLLLLKKKVVVSSSSSVVVKKKKWWWWSL',
+      'LLLLLLKKVKKKVVVVVKKKKVKKWWWWSL',
+      'LLLLLLVVVvEVKVVVVKEEvVVLSWWSSL',
+      'LLLLVVVVvEKEVVVVVEKEEvVVLVSLLL',
+      'LLLLLVVVEEKKVVVVVEKKEVVVLLLLLL',
+      'LLLVLVVVVEEVVVVVVVEEVVVVLLVLLL',
+      'LLLLLvVVVVVVVKWKVVVVVVVVvLLLLL',
+      'LLLLVVVVVVVVVKKKVVVVVVVVLVLLLL',
+      'LLLLLLvVvVVVVVKVVVVVVvVvLLLLLL',
+      'LLLLLVKVVvVVVVKVVVVVvVVKVLLLLL',
+      'LLLLLLLKKVVVVVKVVVVVVKKLLLLLLL',
+      'LLLLLLVLVKKKKVKVVKKKKLLVLLLLLL',
+      'LLLLLLLLLVVVVKKKKVVVLLLLLLLLLL',
+      'LLLLLLLLLLLVVVVVVVLLLLLLLLLLLL',
+      'LLLLLLLLLLLKVVVVVKVLLLLLLLLLLL',
+      'LLLLLLLLLLVKVVvVVKVLLLLLLLLLLL',
+      'LLLLLLLLLLVKVVVvVKVVLLLLLLLLLL',
+      'LLLLLLLLLVVKVvVVVKVVVVLLLLLLLL'] }
   ];
   var N = 30, $ = function (id) { return document.getElementById(id); };
   var grid = $('pxGrid'), g = grid.getContext('2d'), ref = $('pxRef'), rg = ref.getContext('2d');
@@ -185,7 +216,7 @@
       g.fillStyle = COL[v]; g.fillRect(x * CELL, y * CELL, CELL, CELL);
       var t = target(x, y);
       if (showNumbers && t !== 'L' && v !== t) {
-        g.fillStyle = 'KBGr'.indexOf(v) >= 0 ? '#fff' : '#33505e';
+        g.fillStyle = 'KBGrv'.indexOf(v) >= 0 ? '#fff' : '#33505e';
         g.font = 'bold ' + Math.round(CELL * 0.55) + 'px Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
         g.fillText(String(list.indexOf(t) + 1), x * CELL + CELL / 2, y * CELL + CELL / 2 + 1);
       }
@@ -203,7 +234,7 @@
       b.setAttribute('aria-pressed', c === colour ? 'true' : 'false');
       b.setAttribute('aria-label', c === 'L' ? 'Rubber' : NAME[c]);
       var sw = document.createElement('i'); sw.style.background = COL[c]; sw.textContent = c === 'L' ? '🧽' : String(list.indexOf(c) + 1);
-      if ('KBGRbr'.indexOf(c) >= 0) sw.style.color = '#fff';
+      if ('KBGRbrv'.indexOf(c) >= 0) sw.style.color = '#fff';
       var t = document.createElement('span'); t.textContent = c === 'L' ? 'Rubber' : NAME[c];
       b.appendChild(sw); b.appendChild(t);
       b.onclick = function () { colour = c; palette(); };
